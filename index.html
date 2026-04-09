@@ -19,19 +19,19 @@
        TOKENS
     ═══════════════════════════════════ */
     :root {
-      --bg:        #161b22;
-      --bg-2:      #1c2129;
-      --bg-card:   #1e252e;
-      --bg-card-h: #242c37;
-      --surface:   #272e38;
-      --border:    #2d3640;
-      --border-h:  #3a4450;
-      --blue:      #388ADD;
-      --teal:      #1D9E75;
-      --text:      #c9d1d9;
-      --text-2:    #8b949e;
-      --text-3:    #6e7681;
-      --white:     #e6edf3;
+      --bg:        #ffffff;
+      --bg-2:      #f8f9fa;
+      --bg-card:   #f3f4f6;
+      --bg-card-h: #ebedf0;
+      --surface:   #e8eaed;
+      --border:    #e0e3e8;
+      --border-h:  #cdd1d8;
+      --blue:      #2563EB;
+      --teal:      #0d7d5f;
+      --text:      #4b5563;
+      --text-2:    #6b7280;
+      --text-3:    #9ca3af;
+      --white:     #111827;
       --font-display: 'Plus Jakarta Sans', sans-serif;
       --font-body:    'DM Sans', sans-serif;
       --font-mono:    'JetBrains Mono', monospace;
@@ -62,7 +62,7 @@
       content: '';
       position: fixed;
       inset: 0;
-      opacity: 0.025;
+      opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 200px;
       pointer-events: none;
@@ -88,7 +88,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(22, 27, 34, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -122,7 +122,7 @@
       border-radius: 6px;
       transition: color 0.2s, background 0.2s;
     }
-    .nav-link:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+    .nav-link:hover { color: var(--white); background: rgba(0,0,0,0.04); }
     .nav-link.active { color: var(--white); }
 
     .nav-toggle {
@@ -141,7 +141,7 @@
         display: none;
         position: absolute;
         top: 56px; left: 0; right: 0;
-        background: rgba(22, 27, 34, 0.97);
+        background: rgba(255, 255, 255, 0.98);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
         padding: 8px 16px 16px;
@@ -216,11 +216,11 @@
       border-color: var(--blue);
       color: #fff;
     }
-    .btn-primary:hover { background: #4a96e0; border-color: #4a96e0; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 
     .hero-photo {
       width: 280px;
-      height: 380px;
+      height: 370px;
       border-radius: 20px;
       overflow: hidden;
       background: var(--bg-card);
@@ -229,23 +229,29 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center top;
     }
 
     @media (max-width: 768px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 36px;
         text-align: center;
       }
       .hero-photo {
-        width: 200px;
-        height: 200px;
+        width: 240px;
+        height: 300px;
         margin: 0 auto;
         order: -1;
       }
       .hero-summary { margin-left: auto; margin-right: auto; }
       .hero-actions { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .hero-photo {
+        width: 200px;
+        height: 260px;
+      }
     }
 
     /* ═══════════════════════════════════
@@ -365,7 +371,7 @@
       left: -28px; top: 8px;
       width: 9px; height: 9px;
       border-radius: 50%;
-      background: var(--bg);
+      background: #fff;
       border: 2px solid var(--blue);
     }
 
@@ -448,7 +454,7 @@
     .proj-card:hover {
       border-color: var(--border-h);
       transform: translateY(-2px);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
     }
     .proj-name {
       font-family: var(--font-display);
@@ -472,8 +478,8 @@
       font-family: var(--font-mono);
       font-size: 0.65rem;
       color: var(--teal);
-      background: rgba(29, 158, 117, 0.08);
-      border: 1px solid rgba(29, 158, 117, 0.2);
+      background: rgba(13, 125, 95, 0.07);
+      border: 1px solid rgba(13, 125, 95, 0.18);
       padding: 2px 8px;
       border-radius: 4px;
     }
@@ -563,7 +569,7 @@
   <!-- ═══════════ NAV ═══════════ -->
   <nav class="nav">
     <div class="container nav-inner">
-      <a href="#hero" class="nav-logo">nithin<span>.</span>dev</a>
+      <a href="#hero" class="nav-logo">nithin<span>.</span>tech</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="bi bi-list"></i></button>
       <div class="nav-links" id="navLinks">
         <a href="#about" class="nav-link">About</a>
@@ -597,7 +603,7 @@
         </div>
         <div class="hero-reveal" style="transition-delay:0.2s">
           <div class="hero-photo">
-            <img src="images/nithin.png" alt="Nithin Raj Teddu">
+            <img src="images/new.png" alt="Nithin Raj Teddu">
           </div>
         </div>
       </div>
